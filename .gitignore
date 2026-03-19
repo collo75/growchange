@@ -36,6 +36,12 @@ yarn-error.log*
 # vercel
 .vercel
 
+# Claude Code local settings
+.claude/
+
+# Supabase temp files
+supabase/.temp/
+
 # typescript
 *.tsbuildinfo
 next-env.d.ts
