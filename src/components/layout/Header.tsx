@@ -5,14 +5,13 @@ import MobileMenu from "./MobileMenu";
 const navLinks = [
   { href: "/", label: "Home" },
   { href: "/#about", label: "About" },
-  { href: "/#services", label: "Services" },
-  { href: "/blog", label: "Blog" },
   { href: "/contact", label: "Contact" },
 ];
 
 export default function Header() {
   return (
     <header className="sticky top-0 z-50 bg-white shadow-sm relative">
+      {/* Row 2: Logo + Tel + CTA */}
       <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-20">
           {/* Logo */}
@@ -26,19 +25,6 @@ export default function Header() {
               priority
             />
           </Link>
-
-          {/* Desktop Nav */}
-          <nav className="hidden md:flex items-center gap-8">
-            {navLinks.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                className="text-text-body hover:text-teal transition-colors font-medium"
-              >
-                {link.label}
-              </Link>
-            ))}
-          </nav>
 
           {/* Desktop CTA */}
           <div className="hidden md:flex items-center gap-4">
@@ -55,6 +41,23 @@ export default function Header() {
 
           {/* Mobile Menu */}
           <MobileMenu />
+        </div>
+      </div>
+
+      {/* Row 3: Nav links — desktop only */}
+      <div className="hidden md:block border-t border-gray-200">
+        <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
+          <nav className="flex items-center gap-8 h-10">
+            {navLinks.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                className="text-text-body hover:text-teal transition-colors font-medium text-sm"
+              >
+                {link.label}
+              </Link>
+            ))}
+          </nav>
         </div>
       </div>
     </header>

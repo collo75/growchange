@@ -2,9 +2,11 @@
 @plugin "@tailwindcss/typography";
 
 @theme {
-  --color-teal: #5BBEC9;
+  --color-teal: #4EAAC8;
   --color-teal-dark: #4A9BA5;
   --color-teal-light: #E8F7F9;
+  --color-sand: #DDC7A0;
+  --color-bright-blue: #3AD6E8;
   --color-brand-bg: #FFFFFF;
   --color-brand-accent: #F5F5F5;
   --color-brand-footer: #FAFAFA;

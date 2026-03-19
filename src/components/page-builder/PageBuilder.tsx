@@ -45,19 +45,23 @@ type Block = HeroBlockProps | TextBlockProps | TextImageBlockProps | FeatureList
 
 function HeroBlock({ heading, subheading, backgroundImage, ctaText, ctaUrl }: HeroBlockProps) {
   return (
-    <section className="relative min-h-96 flex items-center">
-      {backgroundImage?.asset && (
-        <>
-          <Image src={urlFor(backgroundImage).width(1920).height(600).url()} alt="" fill className="object-cover" />
-          <div className="absolute inset-0 bg-black/40" />
-        </>
-      )}
-      <div className="relative z-10 mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8 py-16 text-white">
-        {heading && <h1 className="text-4xl md:text-5xl font-light mb-4">{heading}</h1>}
-        {subheading && <p className="text-lg md:text-xl mb-8 text-white/90">{subheading}</p>}
-        {ctaText && ctaUrl && (
-          <Link href={ctaUrl} className="btn-primary">{ctaText}</Link>
-        )}
+    <section className="py-8">
+      <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
+        <div className="relative min-h-96 flex items-end overflow-hidden rounded-sm">
+          {backgroundImage?.asset && (
+            <>
+              <Image src={urlFor(backgroundImage).width(1200).height(500).url()} alt="" fill className="object-cover" />
+              <div className="absolute inset-0 bg-black/40" />
+            </>
+          )}
+          <div className="relative z-10 px-8 py-12 text-white">
+            {heading && <h1 className="text-4xl md:text-5xl font-light mb-4">{heading}</h1>}
+            {subheading && <p className="text-lg md:text-xl mb-8 text-white/90">{subheading}</p>}
+            {ctaText && ctaUrl && (
+              <Link href={ctaUrl} className="btn-primary">{ctaText}</Link>
+            )}
+          </div>
+        </div>
       </div>
     </section>
   );

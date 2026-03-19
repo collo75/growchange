@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { MapPin, Mail, Phone, Clock } from "lucide-react";
 import ContactForm from "@/components/contact/ContactForm";
 
@@ -11,17 +10,6 @@ export const metadata: Metadata = {
 export default function ContactPage() {
   return (
     <>
-      {/* Breadcrumb */}
-      <div className="bg-brand-accent py-3 border-b border-gray-200">
-        <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
-          <nav className="text-sm text-text-light">
-            <Link href="/" className="hover:text-teal transition-colors">Home</Link>
-            <span className="mx-2">›</span>
-            <span className="text-text-primary">Contact</span>
-          </nav>
-        </div>
-      </div>
-
       {/* Page heading */}
       <div className="py-10 bg-white text-center">
         <h1 className="text-4xl font-light text-text-primary">Contacts</h1>
